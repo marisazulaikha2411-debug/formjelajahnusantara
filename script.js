@@ -3,6 +3,7 @@
 const bagianForm = document.getElementById("bagianForm");
 const formBooking = document.getElementById("formBooking");
 const bagianInvoice = document.getElementById("bagianInvoice");
+const tombolKembali = document.getElementById("tombolKembali");
 const pesanError = document.getElementById("pesanError");
 
 
@@ -128,8 +129,7 @@ formBooking.addEventListener("submit", function(event){
     // nama, paket , tanggal , durasi,
     document.getElementById("outNama").textContent = nama
     document.getElementById("outPaket").textContent = paket
-    document.getElementById("outBerangkat").textContent = formatTanggal(berangkat);
-
+    
     document.getElementById("outDurasi").textContent = detail.durasi;
 
     // sembunyikan form tampilkan invoice
@@ -140,5 +140,14 @@ formBooking.addEventListener("submit", function(event){
    
 
 
+});
+
+tombolKembali.addEventListener("click", function(){
+  formBooking.reset();
+  pesanError.classList.add("d-none");
+  pesanError.textContent = "";
+  bagianInvoice.classList.add("d-none");
+  bagianForm.classList.remove("d-none");
+  inputNama.focus();
 });
 
